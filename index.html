@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>भारतीय Skill & Career Finder</title>
+<meta name="description" content="Free AI-powered career guidance for Indian students — PCM, PCB, Commerce, Arts, Agriculture, Diploma, Degree and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b12;
+  --s1:#0d1018;
+  --s2:#111520;
+  --card:#13182a;
+  --bdr:#1e2640;
+  --bdr2:#252e4a;
+  --txt:#e2e8f8;
+  --muted:#4a5578;
+  --muted2:#6b7899;
+  --saffron:#ff6b1a;
+  --saffron2:#ff8c42;
+  --saffron-g:rgba(255,107,26,0.12);
+  --green:#22c55e;
+  --green-g:rgba(34,197,94,0.1);
+  --blue:#3b82f6;
+  --blue-g:rgba(59,130,246,0.1);
+  --gold:#f59e0b;
+  --gold-g:rgba(245,158,11,0.1);
+  --cyan:#06b6d4;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* animated mesh bg */
+body::before{
+  content:'';
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%, rgba(255,107,26,0.07) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 90%, rgba(34,197,94,0.05) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(59,130,246,0.04) 0%,transparent 60%);
+}
+/* ── TOP BAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:3px;
+  background:linear-gradient(90deg,#ff6b1a 0%,#fff 33%,#fff 66%,#22c55e 100%);
+}
+/* ── HEADER ── */
+header{
+  position:relative;z-index:2;
+  padding:4rem 1.5rem 2rem;
+  text-align:center;
+  max-width:760px;margin:0 auto;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--card);
+  border:1px solid var(--bdr2);
+  border-radius:999px;
+  padding:0.38rem 1.1rem;
+  margin-bottom:1.8rem;
+  box-shadow:0 0 24px rgba(255,107,26,0.08);
+}
+.badge-flag{font-size:1rem;}
+.badge-txt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.15em;
+  color:var(--muted2);text-transform:uppercase;
+}
+h1{
+  font-size:clamp(2.4rem,7vw,4.6rem);
+  font-weight:900;
+  line-height:1.0;
+  letter-spacing:-0.03em;
+  margin-bottom:0.7rem;
+}
+h1 .hindi{
+  display:block;
+  font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:0.52em;
+  font-weight:900;
+  color:var(--saffron);
+  letter-spacing:0.01em;
+  margin-bottom:0.2rem;
+}
+h1 .main{color:var(--txt);}
+h1 .accent{color:var(--saffron);}
+.sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;color:var(--muted2);
+  letter-spacing:0.06em;margin-bottom:1.4rem;
+}
+.boards{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:0.4rem;
+  margin-top:0.8rem;
+}
+.board-chip{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.22rem 0.7rem;border-radius:4px;
+  background:var(--s2);border:1px solid var(--bdr);color:var(--muted2);
+}
+/* ── FORM CARD ── */
+.form-wrap{
+  position:relative;z-index:2;
+  max-width:720px;margin:0 auto;
+  padding:0 1.2rem 2.5rem;
+}
+.fcard{
+  background:var(--card);
+  border:1px solid var(--bdr2);
+  border-radius:20px;
+  padding:2rem 1.8rem 1.8rem;
+  box-shadow:0 0 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,107,26,0.04);
+}
+.fsec{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--saffron);
+  padding-bottom:0.6rem;
+  border-bottom:1px solid var(--bdr);
+  margin-bottom:1.2rem;
+}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;}
+.frow{margin-bottom:1.2rem;}
+label.lbl{
+  display:block;font-weight:700;font-size:0.78rem;
+  color:var(--txt);margin-bottom:0.45rem;
+}
+label.lbl .hint{font-weight:400;font-size:0.68rem;color:var(--muted2);margin-left:0.3rem;}
+select,input[type=text]{
+  width:100%;
+  background:var(--s1);
+  border:1.5px solid var(--bdr2);
+  border-radius:10px;
+  padding:0.72rem 0.95rem;
+  font-family:'Syne',sans-serif;
+  font-size:0.88rem;color:var(--txt);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  appearance:none;-webkit-appearance:none;
+}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%234a5578' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 0.95rem center;
+  padding-right:2.4rem;cursor:pointer;
+}
+select option{background:#13182a;color:#e2e8f8;}
+select:focus,input:focus{
+  border-color:var(--saffron);
+  box-shadow:0 0 0 3px rgba(255,107,26,0.15);
+}
+/* interest chips */
+.int-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:0.5rem;
+}
+.int-item{position:relative;}
+.int-item input{position:absolute;opacity:0;width:0;height:0;}
+.int-item label{
+  display:flex;align-items:center;gap:0.45rem;
+  background:var(--s1);
+  border:1.5px solid var(--bdr2);
+  border-radius:8px;padding:0.55rem 0.7rem;
+  cursor:pointer;font-size:0.76rem;font-weight:700;
+  color:var(--muted2);
+  transition:all .15s ease;white-space:nowrap;overflow:hidden;
+}
+.int-item input:checked+label{
+  background:rgba(255,107,26,0.1);
+  border-color:var(--saffron);
+  color:var(--saffron2);
+}
+.int-item label:hover{border-color:var(--bdr);color:var(--txt);}
+/* goal buttons */
+.goal-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0.5rem;margin-bottom:1.2rem;
+}
+.gbtn{
+  background:var(--s1);border:1.5px solid var(--bdr2);
+  border-radius:10px;padding:0.7rem 0.5rem;
+  text-align:center;cursor:pointer;
+  font-size:0.72rem;font-weight:700;color:var(--muted2);
+  transition:all .17s ease;
+}
+.gbtn:hover{border-color:var(--green);color:var(--green);}
+.gbtn.sel{background:rgba(34,197,94,0.08);border-color:var(--green);color:var(--green);}
+.gbtn-icon{font-size:1.15rem;margin-bottom:0.25rem;}
+/* divider */
+hr.div{border:none;border-top:1px solid var(--bdr);margin:1.5rem 0 1.2rem;}
+/* submit */
+.sbtn{
+  width:100%;
+  background:linear-gradient(135deg,var(--saffron) 0%,#e85d00 100%);
+  border:none;border-radius:12px;
+  padding:1.05rem 1.5rem;
+  font-family:'Syne',sans-serif;
+  font-weight:900;font-size:1.05rem;color:#fff;
+  cursor:pointer;
+  transition:all .2s ease;
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  box-shadow:0 4px 24px rgba(255,107,26,0.35);
+  letter-spacing:-0.01em;
+  margin-top:0.4rem;
+}
+.sbtn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,107,26,0.45);}
+.sbtn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+/* ── LOADING ── */
+#loading{
+  display:none;position:relative;z-index:2;
+  text-align:center;padding:4rem 1.5rem;
+}
+.spin{
+  width:50px;height:50px;
+  border:3px solid var(--bdr2);
+  border-top-color:var(--saffron);
+  border-radius:50%;
+  animation:spin .85s linear infinite;
+  margin:0 auto 1.2rem;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.l-title{font-size:1rem;font-weight:800;color:var(--txt);margin-bottom:0.4rem;}
+.l-sub{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--muted2);letter-spacing:0.08em;}
+.l-msg{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--saffron);margin-top:0.5rem;}
+/* ── RESULTS ── */
+#results{
+  display:none;position:relative;z-index:2;
+  max-width:860px;margin:0 auto;
+  padding:0 1.2rem 5rem;
+}
+/* profile bar */
+.pbar{
+  background:linear-gradient(135deg,#0f1929 0%,#0d1f3c 100%);
+  border:1px solid var(--bdr2);
+  border-radius:16px;
+  padding:1.3rem 1.6rem;
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+.p-av{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,var(--saffron),#e85d00);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+}
+.p-nm{font-size:0.98rem;font-weight:800;color:#fff;margin-bottom:0.3rem;}
+.p-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;}
+.ptag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.57rem;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.18rem 0.55rem;border-radius:4px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.6);
+}
+.back-btn{
+  margin-left:auto;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px;padding:0.45rem 1rem;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;
+  color:rgba(255,255,255,0.7);cursor:pointer;transition:all .2s;
+}
+.back-btn:hover{background:rgba(255,255,255,0.14);color:#fff;}
+/* result section cards */
+.rc{
+  background:var(--card);border:1px solid var(--bdr);
+  border-radius:16px;overflow:hidden;
+  margin-bottom:1.1rem;
+  box-shadow:0 2px 16px rgba(0,0,0,0.2);
+  opacity:0;transform:translateY(16px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.rc.show{opacity:1;transform:translateY(0);}
+.rc-head{
+  padding:1.1rem 1.4rem;
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;gap:0.8rem;
+}
+.rc-ico{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.rc-t{font-size:0.95rem;font-weight:800;letter-spacing:-0.01em;}
+.rc-s{font-family:'JetBrains Mono',monospace;font-size:0.59rem;color:var(--muted2);margin-top:0.1rem;letter-spacing:0.06em;}
+.rc-body{
+  padding:1.4rem;
+  font-size:0.875rem;line-height:1.78;
+  color:#c8d4ee;
+}
+/* markdown inside body */
+.rc-body h3{
+  font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:1rem;font-weight:900;
+  color:var(--saffron2);margin:1.1rem 0 0.45rem;
+}
+.rc-body h3:first-child{margin-top:0;}
+.rc-body h4{font-size:0.85rem;font-weight:800;color:var(--blue);margin:.85rem 0 .3rem;}
+.rc-body ul,.rc-body ol{padding-left:1.3rem;margin:.3rem 0 .6rem;}
+.rc-body li{margin-bottom:.32rem;}
+.rc-body strong{color:#fff;font-weight:800;}
+.rc-body p{margin-bottom:.55rem;}
+.rc-body p:last-child{margin-bottom:0;}
+/* special tokens */
+.inr{
+  display:inline-block;
+  background:rgba(34,197,94,0.1);
+  border:1px solid rgba(34,197,94,0.25);
+  border-radius:4px;padding:0.08rem 0.42rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;color:var(--green);
+}
+.exam{
+  display:inline-block;
+  background:rgba(59,130,246,0.1);
+  border:1px solid rgba(59,130,246,0.22);
+  border-radius:4px;padding:0.08rem 0.4rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;color:var(--blue);margin:0.1rem;
+}
+/* error box */
+.ebox{
+  background:rgba(239,68,68,0.07);
+  border:1px solid rgba(239,68,68,0.22);
+  border-radius:12px;padding:1.2rem 1.4rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.76rem;color:#f87171;
+  margin-bottom:1.2rem;line-height:1.6;
+}
+/* responsive */
+@media(max-width:560px){
+  .fgrid{grid-template-columns:1fr;}
+  .int-grid{grid-template-columns:repeat(2,1fr);}
+  .goal-grid{grid-template-columns:repeat(2,1fr);}
+  .pbar{flex-direction:column;align-items:flex-start;}
+  .back-btn{margin-left:0;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="badge">
+    <span class="badge-flag">🇮🇳</span>
+    <span class="badge-txt">Indian Education System · Free AI Career Counsellor</span>
+  </div>
+  <h1>
+    <span class="hindi">करियर मार्गदर्शन</span>
+    <span class="main">Skill &amp; <span class="accent">Career</span> Finder</span>
+  </h1>
+  <p class="sub">// 100% personalised · no generic advice · only what fits YOU</p>
+  <div class="boards">
+    <span class="board-chip">CBSE</span><span class="board-chip">ICSE</span>
+    <span class="board-chip">State Board</span><span class="board-chip">PCM/PCB/PCMB</span>
+    <span class="board-chip">Commerce</span><span class="board-chip">Arts</span>
+    <span class="board-chip">Agriculture</span><span class="board-chip">ITI/Diploma</span>
+    <span class="board-chip">Degree/PG</span>
+  </div>
+</header>
+
+<!-- FORM -->
+<div class="form-wrap" id="form-section">
+<div class="fcard">
+
+  <!-- 01 Education -->
+  <div class="fsec">01 — शिक्षा स्तर &nbsp;/&nbsp; Education Level</div>
+  <div class="fgrid">
+    <div>
+      <label class="lbl">Board <span class="hint">(optional)</span></label>
+      <select id="board">
+        <option value="">Select board…</option>
+        <option>CBSE</option><option>ICSE / ISC</option>
+        <option>State Board – Maharashtra (HSC/SSC)</option>
+        <option>State Board – UP (UPMSP)</option>
+        <option>State Board – Rajasthan (RBSE)</option>
+        <option>State Board – MP (MPBSE)</option>
+        <option>State Board – Bihar (BSEB)</option>
+        <option>State Board – Tamil Nadu (TNBSE)</option>
+        <option>State Board – Karnataka (KSEEB)</option>
+        <option>State Board – Andhra / Telangana</option>
+        <option>State Board – Gujarat (GSEB)</option>
+        <option>State Board – Kerala (DHSE)</option>
+        <option>State Board – West Bengal (WBBSE)</option>
+        <option>State Board – Other</option>
+        <option>Open Board (NIOS)</option>
+        <option>IB / IGCSE</option>
+      </select>
+    </div>
+    <div>
+      <label class="lbl">Education Level <span class="hint">*</span></label>
+      <select id="edu">
+        <option value="">Select level…</option>
+        <optgroup label="── School ──">
+          <option>8th Class</option>
+          <option>9th / 10th Class (Secondary)</option>
+          <option>10th Pass (SSC / Matric)</option>
+        </optgroup>
+        <optgroup label="── 11th / 12th (Higher Secondary) ──">
+          <option>11th / 12th – PCM (Physics Chemistry Maths)</option>
+          <option>11th / 12th – PCB (Physics Chemistry Biology)</option>
+          <option>11th / 12th – PCMB (Physics Chemistry Maths Biology)</option>
+          <option>11th / 12th – Commerce with Maths</option>
+          <option>11th / 12th – Commerce without Maths</option>
+          <option>11th / 12th – Arts / Humanities</option>
+          <option>11th / 12th – Agriculture</option>
+          <option>11th / 12th – Home Science</option>
+          <option>11th / 12th – Vocational Stream</option>
+          <option>12th Pass (any stream)</option>
+        </optgroup>
+        <optgroup label="── Diploma / ITI / Certificate ──">
+          <option>ITI Certificate (Electrician / Fitter / Mechanic etc.)</option>
+          <option>Polytechnic Diploma – Engineering (3 year)</option>
+          <option>D.Pharma – Diploma in Pharmacy</option>
+          <option>DCA / PGDCA – Computer Applications</option>
+          <option>D.El.Ed / D.Ed – Teacher Training</option>
+          <option>ANM / GNM – Nursing Diploma</option>
+          <option>Diploma in Hotel Management</option>
+          <option>Other Diploma / Certificate</option>
+        </optgroup>
+        <optgroup label="── Bachelor's Degree (UG) ──">
+          <option>B.Tech / B.E. – Engineering</option>
+          <option>B.Tech – Computer Science / IT</option>
+          <option>B.Sc – Science (Physics / Chemistry / Maths / Bio)</option>
+          <option>B.Sc Agriculture / Horticulture / Forestry</option>
+          <option>B.Sc Nursing</option>
+          <option>MBBS – Bachelor of Medicine</option>
+          <option>BDS – Dental Surgery</option>
+          <option>BAMS / BHMS – Ayurveda / Homeopathy</option>
+          <option>B.Pharm – Pharmacy</option>
+          <option>BVSc – Veterinary Science</option>
+          <option>B.Com – Bachelor of Commerce</option>
+          <option>BBA / BBM – Business Administration</option>
+          <option>CA – Chartered Accountancy (Foundation/Inter/Final)</option>
+          <option>B.A. – Arts / Humanities / Social Sciences</option>
+          <option>BCA – Computer Applications</option>
+          <option>B.Arch – Architecture</option>
+          <option>B.Des / NID / NIFT – Design / Fashion</option>
+          <option>BPEd – Physical Education / Sports</option>
+          <option>B.Ed – Bachelor of Education</option>
+          <option>LLB / BA LLB – Law</option>
+          <option>BHM – Hotel Management</option>
+          <option>B.Journalism / BMM – Mass Communication</option>
+          <option>BFA – Fine Arts</option>
+          <option>BSW – Social Work</option>
+        </optgroup>
+        <optgroup label="── Postgraduate (PG) ──">
+          <option>M.Tech / M.E. – Engineering PG</option>
+          <option>M.Sc – Science PG</option>
+          <option>M.Sc Agriculture</option>
+          <option>MBA / PGDM – Business Management</option>
+          <option>M.Com – Commerce PG</option>
+          <option>M.A. – Arts / Humanities PG</option>
+          <option>MCA – Computer Applications</option>
+          <option>M.Tech – Computer Science PG</option>
+          <option>MD / MS – Medical PG</option>
+          <option>LLM – Law PG</option>
+          <option>M.Ed – Education PG</option>
+          <option>M.Des – Design PG</option>
+          <option>PhD / Doctorate (any field)</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <div class="frow">
+    <label class="lbl">Specialisation / Branch / Subject <span class="hint">(if any)</span></label>
+    <input type="text" id="spec" placeholder="e.g. Mechanical Engg, Economics, Hindi Literature, Civil Engg, CS…"/>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- 02 Interests -->
+  <div class="fsec">02 — रुचि और ताकत &nbsp;/&nbsp; Interests & Strengths <span style="color:var(--saffron)">*</span></div>
+  <div class="frow">
+    <label class="lbl">Choose all that apply</label>
+    <div class="int-grid">
+      <div class="int-item"><input type="checkbox" id="i1" value="Coding and Technology"><label for="i1">💻 Coding & Tech</label></div>
+      <div class="int-item"><input type="checkbox" id="i2" value="Creative Arts and Design"><label for="i2">🎨 Design & Arts</label></div>
+      <div class="int-item"><input type="checkbox" id="i3" value="Business and Entrepreneurship"><label for="i3">💼 Business</label></div>
+      <div class="int-item"><input type="checkbox" id="i4" value="Science and Research"><label for="i4">🔬 Science</label></div>
+      <div class="int-item"><input type="checkbox" id="i5" value="Healthcare and Medicine"><label for="i5">🏥 Healthcare</label></div>
+      <div class="int-item"><input type="checkbox" id="i6" value="Teaching and Education"><label for="i6">📚 Teaching</label></div>
+      <div class="int-item"><input type="checkbox" id="i7" value="Agriculture and Rural Development"><label for="i7">🌾 Agriculture</label></div>
+      <div class="int-item"><input type="checkbox" id="i8" value="Law and Social Justice"><label for="i8">⚖️ Law & Justice</label></div>
+      <div class="int-item"><input type="checkbox" id="i9" value="Finance and Accounting"><label for="i9">📊 Finance / CA</label></div>
+      <div class="int-item"><input type="checkbox" id="i10" value="Sports and Physical Fitness"><label for="i10">🏅 Sports</label></div>
+      <div class="int-item"><input type="checkbox" id="i11" value="Writing Journalism and Media"><label for="i11">✍️ Media & Writing</label></div>
+      <div class="int-item"><input type="checkbox" id="i12" value="Music and Performing Arts"><label for="i12">🎵 Music & Arts</label></div>
+      <div class="int-item"><input type="checkbox" id="i13" value="Government Jobs and Civil Services"><label for="i13">🏛️ Govt / UPSC</label></div>
+      <div class="int-item"><input type="checkbox" id="i14" value="Defence and Military Services"><label for="i14">🪖 Defence</label></div>
+      <div class="int-item"><input type="checkbox" id="i15" value="Social Work and NGO"><label for="i15">🤝 Social Work</label></div>
+      <div class="int-item"><input type="checkbox" id="i16" value="Hotel Tourism and Hospitality"><label for="i16">🏨 Hotel & Tourism</label></div>
+    </div>
+  </div>
+
+  <hr class="div"/>
+
+  <!-- 03 Goal -->
+  <div class="fsec">03 — लक्ष्य &nbsp;/&nbsp; Career Goal Type</div>
+  <div class="goal-grid" id="gg">
+    <div class="gbtn" onclick="toggleGoal(this,'Sarkari Naukri / Government Job (PSU, Bank, Railways, SSC, UPSC)')"><div class="gbtn-icon">🏛️</div>Sarkari Naukri</div>
+    <div class="gbtn" onclick="toggleGoal(this,'Private Sector / Corporate Job')"><div class="gbtn-icon">🏢</div>Private / Corporate</div>
+    <div class="gbtn" onclick="toggleGoal(this,'Startup or Entrepreneurship')"><div class="gbtn-icon">🚀</div>Startup / Business</div>
+    <div class="gbtn" onclick="toggleGoal(this,'Freelancing or Self-Employment')"><div class="gbtn-icon">💻</div>Freelance</div>
+    <div class="gbtn" onclick="toggleGoal(this,'Higher Studies in India (IIT IIM NIT AIIMS)')"><div class="gbtn-icon">📖</div>Higher Studies India</div>
+    <div class="gbtn" onclick="toggleGoal(this,'Higher Studies or Jobs Abroad (USA UK Canada Australia)')"><div class="gbtn-icon">✈️</div>Study / Work Abroad</div>
+  </div>
+
+  <div class="frow">
+    <label class="lbl">Anything specific? <span class="hint">(optional)</span></label>
+    <input type="text" id="extra" placeholder="e.g. from village area, want ₹1L+ salary, prefer WFH, interested in UPSC…"/>
+  </div>
+
+  <button class="sbtn" id="sbtn" onclick="generate()">
+    🇮🇳 &nbsp; मेरा करियर रास्ता खोजें — Find My Career Path
+  </button>
+</div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spin"></div>
+  <div class="l-title">आपका प्रोफाइल विश्लेषण हो रहा है…</div>
+  <div class="l-sub">analysing your indian education profile</div>
+  <div class="l-msg" id="lmsg">// loading…</div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="pbar" id="pbar"></div>
+  <div id="errar"></div>
+  <div id="rsecs"></div>
+</div>
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────
+// This calls your Netlify Function (proxy). Change this URL after deploy.
+const API_ENDPOINT = "/api/ask-claude";
+
+// ── STATE ─────────────────────────────────────────────────────────
+let selGoal = "";
+
+function toggleGoal(el, val) {
+  document.querySelectorAll(".gbtn").forEach(b => b.classList.remove("sel"));
+  selGoal = (selGoal === val) ? "" : val;
+  if (selGoal) el.classList.add("sel");
+}
+
+function getInterests() {
+  return [...document.querySelectorAll(".int-item input:checked")].map(e => e.value);
+}
+
+// ── EMOJI ─────────────────────────────────────────────────────────
+function getEmoji(l) {
+  l = (l || "").toLowerCase();
+  if (l.includes("pcm") || l.includes("b.tech") || l.includes("engineering")) return "⚙️";
+  if (l.includes("pcb") || l.includes("mbbs") || l.includes("nursing")) return "🧬";
+  if (l.includes("pcmb")) return "🔬";
+  if (l.includes("commerce") || l.includes("bba") || l.includes("mba") || l.includes("b.com") || l.includes("ca")) return "💼";
+  if (l.includes("arts") || l.includes("humanities") || l.includes("b.a.")) return "📜";
+  if (l.includes("agriculture")) return "🌾";
+  if (l.includes("design") || l.includes("bfa") || l.includes("nid") || l.includes("nift")) return "🎨";
+  if (l.includes("law") || l.includes("llb")) return "⚖️";
+  if (l.includes("bca") || l.includes("mca") || l.includes("computer")) return "💻";
+  if (l.includes("iti")) return "🔧";
+  if (l.includes("polytechnic") || l.includes("diploma")) return "📐";
+  if (l.includes("hotel")) return "🏨";
+  if (l.includes("journalism")) return "📰";
+  if (l.includes("phd")) return "🏅";
+  return "🎓";
+}
+
+// ── PROMPT ────────────────────────────────────────────────────────
+function buildPrompt(level, board, spec, interests, goal, extra) {
+  return `You are India's most accurate AI career counsellor with expert knowledge of the Indian education system, all entrance exams, government jobs, private sector salaries, and realistic career paths.
+
+STUDENT PROFILE:
+- Board: ${board || "Not specified"}
+- Education Level / Stream: ${level}
+- Specialisation / Branch: ${spec || "Not specified"}
+- Interests & Strengths: ${interests.join(", ")}
+- Career Goal: ${goal || "Not specified"}
+- Additional Info: ${extra || "None"}
+
+Write a COMPLETE, 100% personalised career report for this exact Indian student. NEVER use generic content. Use EXACTLY these 5 section headers:
+
+### SECTION 1: SKILLS YOU ALREADY HAVE
+### SECTION 2: SKILLS TO BUILD NEXT
+### SECTION 3: BEST CAREER OPTIONS
+### SECTION 4: STEP-BY-STEP ROADMAP
+### SECTION 5: SALARY AND GROWTH IN INDIA
+
+RULES:
+- Use **bold** for key terms
+- Use bullet points with -
+- Name REAL Indian exams: JEE, NEET, GATE, CAT, UPSC, SSC CGL, IBPS, NDA, CDS, CLAT, CUET etc.
+- Name REAL Indian companies, institutes, platforms (TCS, Infosys, ISRO, IITs, NITs, NPTEL, Unacademy etc.)
+- All salaries MUST be in ₹/month format
+- Give both Sarkari (Govt) AND Private options wherever possible
+- Keep language simple, motivating, practical
+
+SECTION 1 (6-8 skills): Skills already gained from their exact stream/degree — be stream-specific, not generic.
+
+SECTION 2 (6-8 skills): High-value skills to learn next — include: time to learn, free/paid, best Indian platform.
+
+SECTION 3 (4-5 career paths): For each: career name (English + Hindi), why it fits, entry role + example companies, key exam if any, realistic timeline.
+
+SECTION 4 (5 steps): Time-bound roadmap with specific exams, courses, certifications at each step.
+
+SECTION 5: For each career from Section 3 — Starting ₹/month, Mid-career ₹/month, Senior ₹/month, top potential, growth trend emoji (📈 High / ➡️ Stable / 🏛️ Secure Govt).
+
+End with 2-sentence personalised motivation for this specific student.`;
+}
+
+// ── LOADING MESSAGES ─────────────────────────────────────────────
+const LMSGS = [
+  "// analysing your board & stream…",
+  "// matching Indian career pathways…",
+  "// finding JEE / NEET / UPSC / CAT options…",
+  "// calculating ₹ salary ranges…",
+  "// building your personalised roadmap…",
+  "// adding sarkari + private options…",
+  "// finalising your report…",
+];
+
+// ── GENERATE ─────────────────────────────────────────────────────
+async function generate() {
+  const level = document.getElementById("edu").value;
+  const board = document.getElementById("board").value;
+  const spec  = document.getElementById("spec").value.trim();
+  const ints  = getInterests();
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!level) { alert("कृपया शिक्षा स्तर चुनें। Please select your education level."); return; }
+  if (!ints.length) { alert("कृपया कम से कम एक रुचि चुनें। Please select at least one interest."); return; }
+
+  document.getElementById("form-section").style.display = "none";
+  document.getElementById("loading").style.display = "block";
+  document.getElementById("results").style.display = "none";
+  document.getElementById("errar").innerHTML = "";
+  document.getElementById("rsecs").innerHTML = "";
+
+  let mi = 0;
+  const lmsg = document.getElementById("lmsg");
+  const iv = setInterval(() => { mi = (mi + 1) % LMSGS.length; lmsg.textContent = LMSGS[mi]; }, 2000);
+
+  try {
+    const res = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: buildPrompt(level, board, spec, ints, selGoal, extra) }]
+      })
+    });
+
+    clearInterval(iv);
+    document.getElementById("loading").style.display = "none";
+
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      throw new Error(e.error || `Server error ${res.status}`);
+    }
+
+    const data = await res.json();
+    const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+
+    document.getElementById("results").style.display = "block";
+
+    // Profile bar
+    document.getElementById("pbar").innerHTML = `
+      <div class="p-av">${getEmoji(level)}</div>
+      <div>
+        <div class="p-nm">${level}${spec ? " — " + spec : ""}</div>
+        <div class="p-tags">
+          ${board ? `<span class="ptag">📋 ${board}</span>` : ""}
+          ${ints.map(i => `<span class="ptag">${i}</span>`).join("")}
+          ${selGoal ? `<span class="ptag" style="background:rgba(255,107,26,0.15);border-color:rgba(255,107,26,0.3);color:#ff8c42">🎯 ${selGoal.split("/")[0].trim()}</span>` : ""}
+        </div>
+      </div>
+      <button class="back-btn" onclick="resetForm()">← नया खोज</button>`;
+
+    renderSections(text);
+
+  } catch (err) {
+    clearInterval(iv);
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("results").style.display = "block";
+    document.getElementById("pbar").innerHTML = `
+      <div class="p-av">⚠️</div>
+      <div><div class="p-nm" style="color:#f87171">Something went wrong</div></div>
+      <button class="back-btn" onclick="resetForm()">← Try Again</button>`;
+    document.getElementById("errar").innerHTML = `
+      <div class="ebox">⚠ ${err.message}<br><br>कृपया पुनः प्रयास करें। Please try again.</div>`;
+  }
+}
+
+// ── RENDER SECTIONS ───────────────────────────────────────────────
+const SEC_META = [
+  { icon:"🧠", bg:"rgba(255,107,26,0.1)",  ic:"var(--saffron2)", t:"आपके पास पहले से क्या कौशल हैं", s:"skills you already have" },
+  { icon:"🚀", bg:"rgba(34,197,94,0.09)",  ic:"var(--green)",    t:"अब कौन से कौशल सीखें",           s:"high-value skills to learn next" },
+  { icon:"🗺️", bg:"rgba(59,130,246,0.09)", ic:"var(--blue)",     t:"आपके लिए करियर विकल्प",          s:"best career options for you" },
+  { icon:"📍", bg:"rgba(6,182,212,0.09)",  ic:"var(--cyan)",     t:"कदम-दर-कदम रोडमैप",              s:"step-by-step career roadmap" },
+  { icon:"💰", bg:"rgba(245,158,11,0.09)", ic:"var(--gold)",     t:"वेतन और विकास",                   s:"salary & growth in india (₹)" },
+];
+
+function renderSections(raw) {
+  const cont = document.getElementById("rsecs");
+  const parts = raw.split(/###\s*SECTION\s*\d+[:\s—]*/i).filter(p => p.trim());
+  const cleaned = parts.map(p => p.replace(/^[^\n]*\n/, "").trim());
+
+  SEC_META.forEach((m, i) => {
+    const content = cleaned[i] || parts[i] || "";
+    const div = document.createElement("div");
+    div.className = "rc";
+    div.innerHTML = `
+      <div class="rc-head">
+        <div class="rc-ico" style="background:${m.bg}">${m.icon}</div>
+        <div>
+          <div class="rc-t">${m.t}</div>
+          <div class="rc-s">// ${m.s}</div>
+        </div>
+      </div>
+      <div class="rc-body">${mdToHTML(content.trim())}</div>`;
+    cont.appendChild(div);
+    setTimeout(() => div.classList.add("show"), i * 140);
+  });
+}
+
+// ── MARKDOWN → HTML ───────────────────────────────────────────────
+function mdToHTML(t) {
+  t = t.replace(/^[^\n]*(SECTION|कौशल|करियर|रोडमैप|वेतन|Skills|Career|Roadmap|Salary|Growth)[^\n]*/im, "").trim();
+  t = t.replace(/####\s*(.+)/g, "<h4>$1</h4>");
+  t = t.replace(/###\s*(.+)/g,  "<h3>$1</h3>");
+  t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/\*(.+?)\*/g,    "<em>$1</em>");
+  // ₹ salary highlight
+  t = t.replace(/(₹[\d,]+(?:\/month|\/year|\/yr|\/mo|L|Lakh|lakh|K|k)?(?:\s*[–-]\s*₹[\d,]+(?:\/month|\/year|\/yr|\/mo|L|Lakh|lakh|K|k)?)?)/g,
+    '<span class="inr">$1</span>');
+  // exam highlights
+  t = t.replace(/\b(JEE(?: Main| Advanced)?|NEET(?: UG| PG)?|GATE|UPSC|SSC CGL|SSC CHSL|SSC|IBPS(?: PO| Clerk)?|SBI PO|NDA|CDS|CLAT|CUET|CMAT|CAT|MAT|XAT|SNAP|GMAT|GRE|IELTS|TOEFL|UGC[- ]NET|CSIR[- ]NET|JEST|JAM)\b/g,
+    '<span class="exam">$1</span>');
+  // bullet lists
+  t = t.replace(/^[-•]\s+(.+)$/gm, "<li>$1</li>");
+  t = t.replace(/(<li>[\s\S]*?<\/li>)+/g, m => `<ul>${m}</ul>`);
+  // numbered
+  t = t.replace(/^\d+\.\s+(.+)$/gm, "<li>$1</li>");
+  // paragraphs
+  t = t.replace(/\n{2,}/g, "</p><p>");
+  t = t.replace(/\n/g, "<br>");
+  t = `<p>${t}</p>`;
+  t = t.replace(/<p>\s*<\/p>/g, "");
+  t = t.replace(/<p>(<[uho])/g, "$1");
+  t = t.replace(/(<\/[uho][l4]>)<\/p>/g, "$1");
+  return t;
+}
+
+// ── RESET ─────────────────────────────────────────────────────────
+function resetForm() {
+  document.getElementById("results").style.display = "none";
+  document.getElementById("form-section").style.display = "block";
+  document.querySelectorAll(".int-item input").forEach(e => e.checked = false);
+  document.querySelectorAll(".gbtn").forEach(b => b.classList.remove("sel"));
+  selGoal = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
